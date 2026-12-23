@@ -14,13 +14,11 @@ jobs:
       version: ${{ steps.validate.outputs.version }}
 
     steps:
-      - name: World | Checkout
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
-          path: .
           fetch-depth: 0
 
-      - name: Validate manifest version for release
+      - name: Validate config version for release
         id: validate
         run: |
           LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
@@ -49,6 +47,9 @@ jobs:
         with:
           # The build job uses a matrix (previously also built debug). Surely this is enough.
           name: artifact-ArchipelagoMod-Release
+          skip-decompress: true
+          
+      - run: mv artifact-ArchipelagoMod-Release.zip ArchipelagoMod.zip
 
       - name: Release
         env:
@@ -59,5 +60,4 @@ jobs:
             --generate-notes \
             --fail-on-no-commits \
             ${{ inputs.draft && '--draft' || '' }} \
-            'megamix.apworld' \
-            "Hatsune Miku Project Diva Mega Mix+.yaml"
+            ArchipelagoMod.zip
