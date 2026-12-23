@@ -58,6 +58,5 @@ jobs:
           gh release create "${{ needs.valid-ver.outputs.version }}" \
             --repo="$GITHUB_REPOSITORY" \
             --generate-notes \
-            --fail-on-no-commits \
             ${{ inputs.draft && '--draft' || '' }} \
             ArchipelagoMod.zip
