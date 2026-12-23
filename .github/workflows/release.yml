@@ -21,9 +21,7 @@ jobs:
       - name: Validate config version for release
         id: validate
         run: |
-          git tag --sort=-creatordate
-          git tag --sort=-version:refname
-          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
+          LATEST=$(git tag --sort=-version:refname | head -n 1 | grep . || echo "0.0.0")
           NEXT=$(yq -r '.version' dist/ArchipelagoMod/config.toml | tr -d '\n')
           echo "Config: $NEXT > Latest tag: $LATEST"
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
